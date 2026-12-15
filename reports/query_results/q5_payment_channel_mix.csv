@@ -1,0 +1,5 @@
+account_id,payment_channel,account_name,total_tx,total_inflow,total_expense,expense_share_pct
+ACC-BANK,Bank Transfer,HDFC Savings (NEFT/IMPS),19,344400.0,81000.0,35.47
+ACC-CC,Credit Card,ICICI Coral Credit Card,15,0.0,65500.0,28.68
+ACC-UPI,UPI Wallet,PhonePe / GPay UPI,26,0.0,64250.0,28.14
+ACC-DC,Debit Card,SBI RuPay Debit Card,7,0.0,17600.0,7.71

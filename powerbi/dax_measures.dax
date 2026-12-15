@@ -1,0 +1,50 @@
+// ============================================================================
+// File: powerbi/dax_measures.dax (P12: Verified DAX Measures)
+// Project: Personal Expense Tracker and Budget Dashboard (Project No. 9)
+// ============================================================================
+
+// Total Income: Sums all transaction amounts classified as Income inflows.
+Total Income =
+CALCULATE(
+    SUM(fact_transactions[amount]),
+    fact_transactions[type] = "Income"
+)
+
+// Total Expenses: Sums all transaction amounts classified as Expense outflows.
+Total Expenses =
+CALCULATE(
+    SUM(fact_transactions[amount]),
+    fact_transactions[type] = "Expense"
+)
+
+// Total Savings: Computes net cash surplus by subtracting Total Expenses from Total Income.
+Total Savings =
+[Total Income] - [Total Expenses]
+
+// Savings Rate %: Safely divides net savings by total income with zero fallback.
+Savings Rate % =
+DIVIDE([Total Savings], [Total Income], 0)
+
+// Period Budget Limit: Aggregates active monthly budget limits across selected months without double-counting.
+Period Budget Limit =
+SUM(dim_budget[budget_limit])
+
+// Budget Variance: Measures remaining headroom (+) or budget overrun (-) vs. target ceiling.
+Budget Variance =
+[Period Budget Limit] - [Total Expenses]
+
+// Budget Utilization %: Calculates percentage of budget ceiling consumed in active filter context.
+Budget Utilization % =
+DIVIDE([Total Expenses], [Period Budget Limit], 0)
+
+// Budget Status: Classifies spending compliance into EXCEEDED (>100%), NEAR LIMIT (>=80%), or WITHIN BUDGET.
+Budget Status =
+VAR Util = [Budget Utilization %]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK(Util), "No Data",
+    Util > 1, "EXCEEDED",
+    Util >= 0.80, "NEAR LIMIT",
+    "WITHIN BUDGET"
+)

@@ -1,0 +1,74 @@
+transaction_id,date,type,category,description,amount,payment_channel,is_recurring
+TX-2001,2026-07-01,Income,Salary,Monthly Salary Credit,50000,Bank Transfer,Yes
+TX-2002,2026-07-02,Expense,Housing & Rent,Apartment Monthly Rent,13500,Bank Transfer,Yes
+TX-2003,2026-07-05,Expense,Utilities & Bills,"Electricity, Water & Fiber Internet",3450,UPI Wallet,Yes
+TX-2004,2026-07-09,  expense ,  food & dining ,Monthly Groceries & Fresh Produce,"₹6,100",UPI Wallet,No
+TX-2005,2026-07-12,Expense,Transportation,Metro Card Top-up & Petrol,2350,Debit Card,No
+TX-2006,2026-07-14,Income,Freelance,Python Web Scraping Deliverable,6500,Bank Transfer,No
+TX-2007,2026-07-17,Expense,Education,SQL & Data Modeling Textbooks,2900,Credit Card,No
+TX-2008,2026-07-21,Expense,Shopping,Formal Shirt & Office Supplies,3600,Credit Card,No
+TX-2009,2026-07-25,Expense,Healthcare,Dental Consultation & Pharmacy,1150,UPI Wallet,No
+TX-2010,2026-07-29,Expense,Entertainment,IMAX Movie & Streaming Renewal,1850,UPI Wallet,Yes
+TX-2011,2026-07-31,Expense,Food & Dining,Month-End Cafe & Bakery Snacks,900,UPI Wallet,No
+TX-2012,2026-08-01,Income,Salary,Monthly Salary Credit,50000,Bank Transfer,Yes
+TX-2013,2026-08-02,Expense,Housing & Rent,Apartment Monthly Rent,"INR 13,500",Bank Transfer,Yes
+TX-2014,2026-08-05,Expense,Utilities & Bills,"Electricity, Gas & Mobile Postpaid",3600,UPI Wallet,Yes
+TX-2015,2026-08-08,Expense,Food & Dining,Supermarket & Family Dinner,6800,Credit Card,No
+TX-2016,2026-08-11,Expense,Transportation,Intercity Bus & Cab Commute,2700,UPI Wallet,No
+TX-2017,2026-08-15,Income,Investment,Mutual Fund Quarterly Dividend,2800,Bank Transfer,No
+TX-2018,2026-08-16,Expense,Education,Data Analytics Certification Exam,4200,Credit Card,No
+,2026-08-18,Expense,,Apollo Pharmacy Medicines & First Aid,1400,UPI Wallet,No
+TX-2020,2026-08-22,Expense,Shopping,Bluetooth Earbuds & Monsoon Backpack,6450,Credit Card,No
+TX-2021,2026-08-27,Expense,Entertainment,Live Comedy Show & Bowling,2400,UPI Wallet,No
+TX-2022,2026-08-31,Expense,Shopping,Month-End Desk Lamp & Cables,1650,Debit Card,No
+TX-2023,2026-09-01,Income,Salary,Monthly Salary Credit (Revised),52000,Bank Transfer,Yes
+TX-2024,2026-09-01,Expense,Transportation,Boundary Day-1 Metro Monthly Pass,850,UPI Wallet,Yes
+TX-2025,2026-09-02,Expense,Housing & Rent,Apartment Monthly Rent,13500,Bank Transfer,Yes
+TX-2026,2026-09-05,Expense,Utilities & Bills,"Electricity, Water & Fiber Plan",2950,UPI Wallet,Yes
+TX-2027,2026-09-09,Expense,Food & Dining,Weekly Meal Prep & Groceries,4550,UPI Wallet,No
+TX-2028,2026-09-12,Expense,Transportation,Two-Wheeler Servicing & Fuel,1750,Debit Card,No
+TX-2029,2026-09-17,Expense,Education,DBMS & SQL Practice Course,1750,Credit Card,No
+TX-2030,2026-09-21,Expense,Shopping,Kitchen Storage & Tiffin Box,2350,Debit Card,No
+TX-2031,2026-09-25,Expense,Healthcare,General Clinic & Blood Panel,850,UPI Wallet,No
+TX-2032,2026-09-28,Expense,Entertainment,Weekend Book Fair & Cinema,1250,UPI Wallet,No
+TX-2033,2026-09-30,Income,,Amazon Order Cashback & Refund Credit,3200,Bank Transfer,No
+TX-2034,2026-10-01,Income,Salary,Monthly Salary Credit,52000,Bank Transfer,Yes
+TX-2035,2026-10-02,Expense,Housing & Rent,Apartment Monthly Rent,13500,Bank Transfer,Yes
+TX-2036,2026-10-05,Expense,Utilities & Bills,"Electricity, Gas & Mobile Plan",3400,UPI Wallet,Yes
+TX-2037,2026-10-09,Expense,Food & Dining,Festive Sweets & Family Dining,6950,Credit Card,No
+TX-2038,2026-10-12,Expense,Transportation,Diwali Hometown Train & Cab,3100,Debit Card,No
+TX-2039,2026-10-15,Income,Freelance,Power BI KPI Audit Consulting,9200,Bank Transfer,No
+TX-2040,2026-10-17,Expense,Education,Cloud Analytics Workshop Fee,2200,Credit Card,No
+TX-2041,2026-10-22,Expense,shopping  ,Festive Ethnic Wear & Gifts," 7,400.00 ",Credit Card,No
+TX-2042,2026-10-25,Expense,Healthcare,Eye Checkup & Lens Solution,1300,UPI Wallet,No
+TX-2043,2026-10-29,Expense,Entertainment,Festive Fair & Dinner Outing,2750,UPI Wallet,No
+TX-2044,2026-10-31,Expense,Shopping,Month-End Flash Sale Powerbank,1100,Credit Card,No
+TX-2045,2026-11-01,Income,Salary,Monthly Salary Credit,52000,Bank Transfer,Yes
+TX-2046,2026-11-02,Expense,Housing & Rent,Apartment Monthly Rent,13500,Bank Transfer,Yes
+TX-2047,2026-11-05,EXPENSE,,Monthly Broadband & Electricity Bill,3350,UPI Wallet,Yes
+TX-2048,2026-11-09,Expense,Food & Dining,Monthly Groceries & Mess Plan,5800,UPI Wallet,No
+TX-2049,2026-11-12,Expense,Transportation,Metro Card & Fuel Refill,2300,Debit Card,No
+TX-2050,2026-11-16,Expense,Education,Oracle SQL Reference Guide,2400,Credit Card,No
+TX-2051,2026-11-18,Income,Other Income,Credit Card Reward Cashback,1800,Bank Transfer,No
+TX-2052,2026-11-20,Expense,Shopping,Casual Sneakers & Hoodie,3450,Credit Card,No
+TX-2053,2026-11-24,Expense,Healthcare,Seasonal Flu Pharmacy Visit,1100,UPI Wallet,No
+TX-2054,2026-11-27,Expense,Entertainment,Streaming Bundle & Gaming,1700,UPI Wallet,Yes
+TX-2055,2026-11-30,Expense,Food & Dining,Month-End Group Study Pizza,1050,UPI Wallet,No
+TX-2056,2026-12-01,Income,Salary,Monthly Salary Credit,52000,Bank Transfer,Yes
+TX-2057,2026-12-02,Expense,Housing & Rent,Apartment Monthly Rent,13500,Bank Transfer,Yes
+TX-2058,2026-12-05,Expense,Utilities & Bills,Winter Geyser Electricity & Fiber,3750,UPI Wallet,Yes
+TX-2059,2026-12-09,Expense,Food & Dining,Groceries & Year-End Dinners,6600,Credit Card,No
+TX-2060,2026-12-12,Expense,Transportation,Year-End Train & Airport Cab,4100,Debit Card,No
+TX-2061,2026-12-14,Income,Freelance,Python ETL Automation Script,10500,Bank Transfer,No
+TX-2062,2026-12-16,Expense,Education,Capstone Project Hosting & Cloud,2800,Credit Card,No
+TX-2063,2026-12-20,Expense,Shopping,Winter Jacket & Laptop Sleeve,6900,Credit Card,No
+TX-2064,2026-12-21,Income,Investment,Equity Dividend Payout,2400,Bank Transfer,No
+TX-2065,2026-12-24,Expense,Healthcare,Physiotherapy & Health Check,1600,UPI Wallet,No
+TX-2066,2026-12-28,Expense,Entertainment,Concert Tickets & Museum Pass,2950,UPI Wallet,No
+TX-2067,2026-12-31,Expense,Entertainment,New Year Eve Outing,1500,UPI Wallet,No
+TX-9903,2026-11-15,Expense,Healthcare,Missing Numeric Amount Receipt,N/A,UPI Wallet,No
+TX-2037,2026-10-09,Expense,Food & Dining,Festive Sweets & Family Dining,6950,Credit Card,No
+TX-9902,2026-10-18,Expense,Food & Dining,Zero Amount Placeholder Entry,0,UPI Wallet,No
+TX-9904,2026-09-31,Expense,Utilities & Bills,Invalid Calendar Date Test Entry,1200,UPI Wallet,No
+TX-9901,2026-08-24,Expense,Shopping,Malformed Negative Refund Reversal,-850,Credit Card,No
+TX-2005,2026-07-12,Expense,Transportation,Metro Card Top-up & Petrol,2350,Debit Card,No

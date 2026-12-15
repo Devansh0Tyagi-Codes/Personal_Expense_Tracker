@@ -1,0 +1,40 @@
+table,column,type,description,example_rule
+fact_transactions,transaction_id,TEXT (PK),Unique transaction identifier,"TX-2001 .. TX-2067, TX-AUTO-0001; NOT NULL, UNIQUE"
+fact_transactions,date_key,INTEGER (FK),Surrogate calendar integer key,20260701 (YYYYMMDD -> dim_date.date_key)
+fact_transactions,date,TEXT / DATE,ISO calendar transaction date,2026-07-01 .. 2026-12-31
+fact_transactions,year_month,CHAR(7) (FK),Calendar month key,2026-07 .. 2026-12 -> dim_budget.budget_month
+fact_transactions,month_name,TEXT,Human-readable month label,Jul 2026 .. Dec 2026
+fact_transactions,type,TEXT,Cashflow direction,"CHECK IN ('Income', 'Expense')"
+fact_transactions,category_id,TEXT (FK),Category dimension foreign key,CAT-01 .. CAT-12 -> dim_category.category_id
+fact_transactions,category,TEXT,Normalized category label,"e.g., Housing & Rent, Food & Dining, Other Income"
+fact_transactions,account_id,TEXT (FK),Payment account foreign key,"ACC-BANK, ACC-UPI, ACC-CC, ACC-DC -> dim_account"
+fact_transactions,payment_channel,TEXT,Payment mode / channel,"Bank Transfer, UPI Wallet, Credit Card, Debit Card"
+fact_transactions,description,TEXT,Transaction memo / merchant note,Trimmed string; used for keyword imputation
+fact_transactions,amount,"REAL / NUMBER(12,2)",Monetary transaction value in INR,"CHECK (amount > 0); formatted ₹#,##0.00"
+fact_transactions,is_recurring,TEXT,Recurring obligation flag,"CHECK IN ('Yes', 'No')"
+dim_date,date_key,INTEGER (PK),Continuous calendar surrogate key,184 rows (20260701..20261231)
+dim_date,date,TEXT (UQ),Calendar date string,2026-07-01 .. 2026-12-31; Power BI Date column
+dim_date,year,INTEGER,4-digit calendar year,2026
+dim_date,quarter,TEXT,Calendar quarter label,"Q3, Q4"
+dim_date,month_num,INTEGER,Numeric month (1-12),7 .. 12
+dim_date,year_month,CHAR(7),Sortable month key,2026-07 .. 2026-12 (Sort By Column target)
+dim_date,month_name,TEXT,Display month label,Jul 2026 .. Dec 2026
+dim_date,day_of_week,TEXT,3-letter weekday abbreviation,Mon .. Sun
+dim_date,is_weekend,INTEGER,Weekend indicator flag,"1 = Sat/Sun, 0 = Weekday"
+dim_date,is_month_end,INTEGER,Month-end boundary flag,"1 on Jul 31, Aug 31, Sep 30, Oct 31, Nov 30, Dec 31"
+dim_category,category_id,TEXT (PK),Unique category identifier,CAT-01 .. CAT-12
+dim_category,category_name,TEXT (UQ),Canonical category name,Title Case; cleaned from raw whitespace/casing
+dim_category,category_type,TEXT,Income or Expense classification,Income | Expense
+dim_category,spend_nature,TEXT,Cost behavior tier,"Fixed, Essential Variable, Discretionary, Growth & Learning"
+dim_account,account_id,TEXT (PK),Unique payment account ID,"ACC-BANK, ACC-UPI, ACC-CC, ACC-DC"
+dim_account,account_name,TEXT,Bank or wallet product name,"HDFC Savings (NEFT/IMPS), PhonePe / GPay UPI, etc."
+dim_account,payment_channel,TEXT (UQ),Normalized channel category,"Bank Transfer, UPI Wallet, Credit Card, Debit Card"
+dim_account,status,TEXT,Account operational status,Active | Inactive
+dim_budget,budget_id,INTEGER (PK),Budget row sequence ID,1 .. 6
+dim_budget,budget_month,CHAR(7) (UQ),Target month key,2026-07 .. 2026-12
+dim_budget,month_name,TEXT,Display month label,Jul 2026 .. Dec 2026
+dim_budget,budget_limit,"REAL / NUMBER(12,2)",Monthly spending ceiling (INR),38000.00; CHECK (budget_limit > 0)
+data_quality_log,issue,TEXT,Detected raw data anomaly,10 explicit quality checks logged
+data_quality_log,rule_applied,TEXT,Deterministic remediation rule,One-line explanation per rule
+data_quality_log,rows_affected,INTEGER,Row count impacted by rule,>= 0
+quarantined_transactions,quarantine_reason,TEXT,Explicit exclusion cause,"Negative refund, zero amount, N/A amount, invalid date"

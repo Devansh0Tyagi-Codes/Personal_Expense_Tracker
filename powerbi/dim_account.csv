@@ -1,0 +1,5 @@
+account_id,account_name,payment_channel,status
+ACC-BANK,HDFC Savings (NEFT/IMPS),Bank Transfer,Active
+ACC-UPI,PhonePe / GPay UPI,UPI Wallet,Active
+ACC-CC,ICICI Coral Credit Card,Credit Card,Active
+ACC-DC,SBI RuPay Debit Card,Debit Card,Active

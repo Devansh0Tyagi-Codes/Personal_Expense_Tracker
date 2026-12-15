@@ -1,0 +1,13 @@
+category_id,category_name,category_type,spend_nature
+CAT-01,Salary,Income,Primary Inflow
+CAT-02,Freelance,Income,Secondary Inflow
+CAT-03,Investment,Income,Passive Inflow
+CAT-04,Other Income,Income,Refund & Cashback
+CAT-05,Housing & Rent,Expense,Fixed
+CAT-06,Utilities & Bills,Expense,Fixed
+CAT-07,Food & Dining,Expense,Essential Variable
+CAT-08,Transportation,Expense,Essential Variable
+CAT-09,Education,Expense,Growth & Learning
+CAT-10,Shopping,Expense,Discretionary
+CAT-11,Healthcare,Expense,Essential Variable
+CAT-12,Entertainment,Expense,Discretionary

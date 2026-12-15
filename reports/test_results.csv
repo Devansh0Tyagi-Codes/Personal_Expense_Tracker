@@ -1,0 +1,9 @@
+test_id,test_case,status,details
+TC-01,No duplicate primary keys across Star-Schema tables,PASS,"67 unique fact PKs, 184 dim_date, 12 dim_cat, 4 dim_acc, 6 dim_budget"
+TC-02,No missing required fields in cleaned tables,PASS,Null cell count across required columns = 0
+TC-03,"Valid positive amounts, types & Jul-Dec 2026 date bounds",PASS,"min_amount=850.00, max_amount=52000.00"
+TC-04,Python KPIs equal SQLite Q1/Q2 & view totals (0.00 variance),PASS,"Income=344400.00, Expenses=228350.00, Breached=['2026-08','2026-10','2026-12']"
+TC-05,"Every fact row has matching dim_date, dim_category, dim_account & dim_budget PK",PASS,100% Star-Schema referential integrity confirmed across 4 dimension tables
+TC-06,"Excel Col-F edge cases (uncategorised, refunds, month-end boundaries, zero silent drops)",PASS,73 raw = 67 clean + 2 dup + 4 quarantined; 6 month-end entries isolated
+TC-07,"Oracle DDL, 67 FACT inserts, Views & PL/SQL check_monthly_budget safety",PASS,SET DEFINE OFF verified across all 6 Oracle scripts; 67 fact inserts synced
+TC-08,Streamlit dashboard filter logic & AppTest execution,PASS,"Sep 2026 slice verified (Income=55200, Expense=29800, Util=78.42%) & AppTest clean"

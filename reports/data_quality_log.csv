@@ -1,0 +1,11 @@
+issue,rule_applied,rows_affected
+Inconsistent casing/whitespace in dim_category,Trim spaces and standardize category_name and category_type to canonical Title Case.,2
+"Currency symbols, commas, or extra spaces in amount","Strip INR, currency symbols, commas, and whitespace before numeric conversion.",3
+Missing or non-numeric amount,Quarantine rows lacking valid numeric amount into quarantined_transactions.csv.,1
+Non-positive or negative malformed refund amount,Quarantine rows with amount <= 0 instead of silent drop to protect expense sums.,2
+"Invalid calendar date (e.g., 2026-09-31)",Quarantine unparseable calendar dates rather than coercing or dropping silently.,1
+Inconsistent casing/whitespace in transaction type,Trim whitespace and normalize type labels to Income or Expense.,2
+Blank or uncategorised expense/refund category,Impute missing categories deterministically using description keyword matching.,3
+Inconsistent spacing/casing in transaction category,Trim padding and map category labels to canonical dim_category values.,2
+Missing transaction_id on valid transaction,Generate sequential TX-AUTO-0001 style primary key for valid rows lacking an ID.,1
+Duplicate transaction_id records,Retain first chronological occurrence per transaction_id and remove exact duplicates.,2

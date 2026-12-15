@@ -1,0 +1,9 @@
+category_id,category,spend_nature,tx_count,total_spend,avg_spend,share_pct
+CAT-05,Housing & Rent,Fixed,6,81000.0,13500.0,35.47
+CAT-07,Food & Dining,Essential Variable,8,38750.0,4843.75,16.97
+CAT-10,Shopping,Discretionary,8,32900.0,4112.5,14.41
+CAT-06,Utilities & Bills,Fixed,6,20500.0,3416.67,8.98
+CAT-08,Transportation,Essential Variable,7,17150.0,2450.0,7.51
+CAT-09,Education,Growth & Learning,6,16250.0,2708.33,7.12
+CAT-12,Entertainment,Discretionary,7,14400.0,2057.14,6.31
+CAT-11,Healthcare,Essential Variable,6,7400.0,1233.33,3.24

@@ -1,0 +1,237 @@
+{
+  "period": "Jul 2026 - Dec 2026",
+  "total_transactions": 67,
+  "income_transactions": 13,
+  "expense_transactions": 54,
+  "quarantined_rows": 4,
+  "dq_rules_logged": 10,
+  "total_income": 344400.0,
+  "total_expenses": 228350.0,
+  "net_savings": 116050.0,
+  "savings_rate_pct": 33.7,
+  "monthly_budget_limit": 38000.0,
+  "total_6m_budget": 228000.0,
+  "overall_budget_utilization_pct": 100.15,
+  "over_budget_months": [
+    "2026-08",
+    "2026-10",
+    "2026-12"
+  ],
+  "near_limit_months": [
+    "2026-07",
+    "2026-11"
+  ],
+  "within_budget_months": [
+    "2026-09"
+  ],
+  "best_savings_month": "2026-09",
+  "best_savings_rate_pct": 46.01,
+  "highest_expense_month": "2026-12",
+  "highest_expense_amount": 43700.0,
+  "top_expense_category": "Housing & Rent",
+  "top_expense_category_amount": 81000.0,
+  "top_expense_category_share_pct": 35.47,
+  "tukey_iqr": {
+    "q1": 1712.5,
+    "q3": 5487.5,
+    "iqr": 3775.0,
+    "lower_fence": -3950.0,
+    "upper_fence": 11150.0,
+    "outlier_count": 6,
+    "outlier_categories": {
+      "Housing & Rent": 6
+    }
+  },
+  "correlations": {
+    "shopping_vs_monthly_expense_r": 0.9302,
+    "discretionary_vs_monthly_expense_r": 0.9717
+  },
+  "edge_cases": {
+    "cashback_refund_count": 2,
+    "cashback_refund_total": 5000.0,
+    "month_end_expense_count": 5,
+    "month_end_expense_total": 6200.0
+  },
+  "monthly_summary": [
+    {
+      "year_month": "2026-07",
+      "month_name": "Jul 2026",
+      "monthly_income": 56500.0,
+      "monthly_expenses": 35800.0,
+      "monthly_savings": 20700.0,
+      "savings_rate_pct": 36.64,
+      "budget_limit": 38000.0,
+      "budget_variance": 2200.0,
+      "utilization_pct": 94.21,
+      "budget_status": "NEAR LIMIT"
+    },
+    {
+      "year_month": "2026-08",
+      "month_name": "Aug 2026",
+      "monthly_income": 52800.0,
+      "monthly_expenses": 42700.0,
+      "monthly_savings": 10100.0,
+      "savings_rate_pct": 19.13,
+      "budget_limit": 38000.0,
+      "budget_variance": -4700.0,
+      "utilization_pct": 112.37,
+      "budget_status": "EXCEEDED"
+    },
+    {
+      "year_month": "2026-09",
+      "month_name": "Sep 2026",
+      "monthly_income": 55200.0,
+      "monthly_expenses": 29800.0,
+      "monthly_savings": 25400.0,
+      "savings_rate_pct": 46.01,
+      "budget_limit": 38000.0,
+      "budget_variance": 8200.0,
+      "utilization_pct": 78.42,
+      "budget_status": "WITHIN BUDGET"
+    },
+    {
+      "year_month": "2026-10",
+      "month_name": "Oct 2026",
+      "monthly_income": 61200.0,
+      "monthly_expenses": 41700.0,
+      "monthly_savings": 19500.0,
+      "savings_rate_pct": 31.86,
+      "budget_limit": 38000.0,
+      "budget_variance": -3700.0,
+      "utilization_pct": 109.74,
+      "budget_status": "EXCEEDED"
+    },
+    {
+      "year_month": "2026-11",
+      "month_name": "Nov 2026",
+      "monthly_income": 53800.0,
+      "monthly_expenses": 34650.0,
+      "monthly_savings": 19150.0,
+      "savings_rate_pct": 35.59,
+      "budget_limit": 38000.0,
+      "budget_variance": 3350.0,
+      "utilization_pct": 91.18,
+      "budget_status": "NEAR LIMIT"
+    },
+    {
+      "year_month": "2026-12",
+      "month_name": "Dec 2026",
+      "monthly_income": 64900.0,
+      "monthly_expenses": 43700.0,
+      "monthly_savings": 21200.0,
+      "savings_rate_pct": 32.67,
+      "budget_limit": 38000.0,
+      "budget_variance": -5700.0,
+      "utilization_pct": 115.0,
+      "budget_status": "EXCEEDED"
+    }
+  ],
+  "category_summary": [
+    {
+      "category_id": "CAT-05",
+      "category": "Housing & Rent",
+      "spend_nature": "Fixed",
+      "tx_count": 6,
+      "total_spend": 81000.0,
+      "avg_spend": 13500.0,
+      "share_pct": 35.47
+    },
+    {
+      "category_id": "CAT-07",
+      "category": "Food & Dining",
+      "spend_nature": "Essential Variable",
+      "tx_count": 8,
+      "total_spend": 38750.0,
+      "avg_spend": 4843.75,
+      "share_pct": 16.97
+    },
+    {
+      "category_id": "CAT-10",
+      "category": "Shopping",
+      "spend_nature": "Discretionary",
+      "tx_count": 8,
+      "total_spend": 32900.0,
+      "avg_spend": 4112.5,
+      "share_pct": 14.41
+    },
+    {
+      "category_id": "CAT-06",
+      "category": "Utilities & Bills",
+      "spend_nature": "Fixed",
+      "tx_count": 6,
+      "total_spend": 20500.0,
+      "avg_spend": 3416.67,
+      "share_pct": 8.98
+    },
+    {
+      "category_id": "CAT-08",
+      "category": "Transportation",
+      "spend_nature": "Essential Variable",
+      "tx_count": 7,
+      "total_spend": 17150.0,
+      "avg_spend": 2450.0,
+      "share_pct": 7.51
+    },
+    {
+      "category_id": "CAT-09",
+      "category": "Education",
+      "spend_nature": "Growth & Learning",
+      "tx_count": 6,
+      "total_spend": 16250.0,
+      "avg_spend": 2708.33,
+      "share_pct": 7.12
+    },
+    {
+      "category_id": "CAT-12",
+      "category": "Entertainment",
+      "spend_nature": "Discretionary",
+      "tx_count": 7,
+      "total_spend": 14400.0,
+      "avg_spend": 2057.14,
+      "share_pct": 6.31
+    },
+    {
+      "category_id": "CAT-11",
+      "category": "Healthcare",
+      "spend_nature": "Essential Variable",
+      "tx_count": 6,
+      "total_spend": 7400.0,
+      "avg_spend": 1233.33,
+      "share_pct": 3.24
+    }
+  ],
+  "channel_summary": [
+    {
+      "account_id": "ACC-BANK",
+      "payment_channel": "Bank Transfer",
+      "total_tx": 19,
+      "total_inflow": 344400.0,
+      "total_expense": 81000.0,
+      "expense_share_pct": 35.47
+    },
+    {
+      "account_id": "ACC-CC",
+      "payment_channel": "Credit Card",
+      "total_tx": 15,
+      "total_inflow": 0.0,
+      "total_expense": 65500.0,
+      "expense_share_pct": 28.68
+    },
+    {
+      "account_id": "ACC-UPI",
+      "payment_channel": "UPI Wallet",
+      "total_tx": 26,
+      "total_inflow": 0.0,
+      "total_expense": 64250.0,
+      "expense_share_pct": 28.14
+    },
+    {
+      "account_id": "ACC-DC",
+      "payment_channel": "Debit Card",
+      "total_tx": 7,
+      "total_inflow": 0.0,
+      "total_expense": 17600.0,
+      "expense_share_pct": 7.71
+    }
+  ]
+}

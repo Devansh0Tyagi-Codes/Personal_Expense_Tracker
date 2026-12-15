@@ -1,0 +1,5 @@
+transaction_id,date,type,category,description,amount,payment_channel,is_recurring,quarantine_reason
+TX-9903,2026-11-15,Expense,Healthcare,Missing Numeric Amount Receipt,,UPI Wallet,No,Missing or non-numeric amount
+TX-9902,2026-10-18,Expense,Food & Dining,Zero Amount Placeholder Entry,0,UPI Wallet,No,Non-positive or negative refund/zero amount (<= 0)
+TX-9904,2026-09-31,Expense,Utilities & Bills,Invalid Calendar Date Test Entry,1200,UPI Wallet,No,Invalid calendar transaction date
+TX-9901,2026-08-24,Expense,Shopping,Malformed Negative Refund Reversal,-850,Credit Card,No,Non-positive or negative refund/zero amount (<= 0)
