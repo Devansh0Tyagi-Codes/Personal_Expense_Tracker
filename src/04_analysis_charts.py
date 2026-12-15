@@ -505,7 +505,7 @@ def render_er_star_schema(out_path: Path = DOCS_DIR / "er_star_schema.png") -> s
     fig.patch.set_facecolor("white")
 
     ax.text(2.0, 95.5, "Star-Schema (SQLite / Power BI) & Oracle PL/SQL ER Architecture", fontsize=15.5, fontweight="bold", color=NAVY)
-    ax.text(2.0, 92.2, "Personal Expense Tracker and Budget Dashboard (Project No. 9) | Devansh Tyagi | Jul 2026 - Dec 2026", fontsize=9.8, color=SLATE)
+    ax.text(2.0, 92.2, "Personal Expense Tracker and Budget Dashboard (Project No. 9) | Devansh Tyagi (Roll No: 2500320100441 | CSE-15) | Jul - Dec 2026", fontsize=9.4, color=SLATE)
     ax.plot([2.0, 98.0], [90.2, 90.2], color=EMERALD, linewidth=2.2)
 
     ax.add_patch(patches.FancyBboxPatch((2.0, 4.0), 63.0, 84.0, boxstyle="round,pad=0.5,rounding_size=1.5", facecolor="#F8FAFC", edgecolor=BORDER, linewidth=1.3))

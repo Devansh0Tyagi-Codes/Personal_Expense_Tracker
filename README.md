@@ -1,11 +1,12 @@
 # Personal Expense Tracker and Budget Dashboard (`Project No. 9`)
 
-**Author:** Devansh Tyagi (`B.Tech 2nd Year — Data Analytics / CSE` | `devansh.25b01011314@abes.ac.in`)  
+**Author:** Devansh Tyagi (`Roll No: 2500320100441` | `B.Tech 2nd Year — CSE-15` | `ABES Engineering College` | `devansh.25b01011314@abes.ac.in`)  
 **Domain:** Banking and Finance | **GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)  
-**Separate SRS Document:** [`docs/02_SRS.md`](./docs/02_SRS.md) | [`docs/02_SRS_Personal_Expense_Tracker.docx`](./docs/02_SRS_Personal_Expense_Tracker.docx)  
+**Live Deployed Web Dashboard (GitHub Pages):** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)  
+**Master 24-Page Project Report PDF:** [`docs/Personal_Expense_Tracker_Master_Report.pdf`](./docs/Personal_Expense_Tracker_Master_Report.pdf)  
+**Separate SRS Document:** [`docs/02_SRS.md`](./docs/02_SRS.md) | [`docs/02_SRS_Personal_Expense_Tracker.docx`](./docs/02_SRS_Personal_Expense_Tracker.docx) | [`docs/02_SRS_Personal_Expense_Tracker.pdf`](./docs/02_SRS_Personal_Expense_Tracker.pdf)  
 **Executed Jupyter Notebook:** [`notebooks/Analysis.ipynb`](./notebooks/Analysis.ipynb) | [`Personal_Expense_Tracker_Analysis.ipynb`](./Personal_Expense_Tracker_Analysis.ipynb)  
-**PowerPoint Presentation:** [`presentation/Personal_Expense_Tracker_Presentation.pptx`](./presentation/Personal_Expense_Tracker_Presentation.pptx)  
-**Final Project Report:** [`docs/03_Report.md`](./docs/03_Report.md) | [`docs/03_Report_Personal_Expense_Tracker.docx`](./docs/03_Report_Personal_Expense_Tracker.docx)
+**PowerPoint Presentation:** [`presentation/Personal_Expense_Tracker_Presentation.pptx`](./presentation/Personal_Expense_Tracker_Presentation.pptx) | [`presentation/Personal_Expense_Tracker_Presentation.pdf`](./presentation/Personal_Expense_Tracker_Presentation.pdf)
 
 ---
 
@@ -122,7 +123,12 @@ Personal_Expense_Tracker/
 
 ## 6. Demo Walkthrough & Visual Architecture
 - **60-Second Demo Walkthrough Script:** [`docs/Demo_Walkthrough_Script.md`](./docs/Demo_Walkthrough_Script.md)
-- **Live Interactive App (Local):** `streamlit run app/streamlit_app.py` (or open [`excel/Personal_Expense_Tracker_Dashboard.xlsx`](./excel/Personal_Expense_Tracker_Dashboard.xlsx))
+- **Live Deployed Web Dashboard (GitHub Pages):** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)
+- **Interactive Local Apps:** `streamlit run app/streamlit_app.py` | [`excel/Personal_Expense_Tracker_Dashboard.xlsx`](./excel/Personal_Expense_Tracker_Dashboard.xlsx)
+
+### Live Deployed Web Dashboard (`GitHub Pages`)
+![Live Web Dashboard Overview](./docs/screenshots/dashboard_overview.png)
+![Live Web Dashboard Dark Mode](./docs/screenshots/dashboard_dark_mode.png)
 
 ![Star-Schema and Oracle PL/SQL Architecture](./docs/er_star_schema.png)
 ![Monthly Income vs Expenses](./reports/charts/01_monthly_income_expense_trend.png)

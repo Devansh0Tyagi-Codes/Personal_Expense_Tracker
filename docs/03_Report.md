@@ -1,8 +1,10 @@
 # P17: Final Project Report — Personal Expense Tracker and Budget Dashboard
 
-**Author:** Devansh Tyagi (`B.Tech 2nd Year — Data Analytics / CSE`)  
+**Author:** Devansh Tyagi (`Roll No: 2500320100441` | `B.Tech 2nd Year — CSE-15` | `ABES Engineering College`)  
 **Project Track:** HCL Tech Project No. 9 (`Banking and Finance`)  
-**GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)
+**GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)  
+**Live Deployed Web Dashboard:** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)  
+**Master 24-Page PDF Report:** [`docs/Personal_Expense_Tracker_Master_Report.pdf`](./Personal_Expense_Tracker_Master_Report.pdf)
 
 ---
 

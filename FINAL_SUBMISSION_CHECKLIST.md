@@ -1,8 +1,10 @@
 # Final Submission Checklist (HCL Tech Project No. 9)
 
 **Project:** Personal Expense Tracker and Budget Dashboard (`Banking and Finance`)  
-**Student:** Devansh Tyagi (`B.Tech 2nd Year — Data Analytics / CSE` | `devansh.25b01011314@abes.ac.in`)  
-**GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)
+**Student:** Devansh Tyagi (`Roll No: 2500320100441` | `B.Tech 2nd Year — CSE-15` | `ABES Engineering College` | `devansh.25b01011314@abes.ac.in`)  
+**GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)  
+**Live Deployed Web Dashboard:** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)  
+**Master 24-Page Report PDF:** [`docs/Personal_Expense_Tracker_Master_Report.pdf`](./docs/Personal_Expense_Tracker_Master_Report.pdf)
 
 ---
 

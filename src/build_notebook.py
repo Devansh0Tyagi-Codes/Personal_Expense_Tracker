@@ -35,8 +35,9 @@ def build_and_execute_notebook(nb_path: Path = NB_PATH) -> Path:
         """
 # Personal Expense Tracker and Budget Dashboard — Analytical Notebook (`P10`)
 
-**Project No.:** 9 (`Banking and Finance`) | **Author:** Devansh Tyagi  
-**Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)
+**Project No.:** 9 (`Banking and Finance`) | **Student:** Devansh Tyagi (`Roll No: 2500320100441` | `CSE-15` | `ABES Engineering College`)  
+**GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)  
+**Live Deployed Dashboard:** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)
 
 ### What & Why — Environment & Dataset Paths
 First, we configure the project root directory, import `pandas`, `numpy`, `sqlite3`, and `matplotlib`, and verify the exact locations of our raw (`data/raw/`), cleaned Star-Schema (`data/clean/`), and SQLite database (`data/expense_tracker.db`) artifacts so every number in this notebook matches our automated pipeline.

@@ -29,6 +29,8 @@ CHARTS_DIR = REPORTS_DIR / "charts"
 CLEAN_DIR = PROJECT_ROOT / "data" / "clean"
 
 GITHUB_URL = "https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker"
+DEPLOY_URL = "https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/"
+STUDENT_HEADER = "Devansh Tyagi | Roll No: 2500320100441 | B.Tech 2nd Year — CSE-15 (ABES Engineering College)"
 
 # Palette
 NAVY = RGBColor(15, 23, 42)
@@ -124,9 +126,10 @@ def build_srs_docx(kpis: dict) -> Path:
         [
             ["Project Title", "Personal Expense Tracker and Budget Dashboard (Project No. 9)"],
             ["Domain", "Banking and Finance / Data Analytics"],
-            ["Prepared By", "Devansh Tyagi (B.Tech 2nd Year — Data Analytics / CSE)"],
+            ["Prepared By", "Devansh Tyagi (Roll No: 2500320100441 | B.Tech 2nd Year — CSE-15 | ABES Engineering College)"],
             ["Email", "devansh.25b01011314@abes.ac.in"],
             ["GitHub Repository Link", GITHUB_URL],
+            ["Live Deployed Dashboard", DEPLOY_URL],
             ["Evaluation Baseline", f"{kpis['period']} | {kpis['total_transactions']} Verified Facts | Cap: INR {kpis['monthly_budget_limit']:,.2f}/mo"],
             ["Document Version", "1.0 — HCL Tech Final Submission Release"],
         ],
@@ -142,9 +145,14 @@ def build_srs_docx(kpis: dict) -> Path:
     p_git = doc.add_paragraph()
     rg1 = p_git.add_run("Official GitHub Repository: ")
     rg1.bold = True
-    rg2 = p_git.add_run(GITHUB_URL)
+    rg2 = p_git.add_run(GITHUB_URL + "\n")
     rg2.bold = True
     rg2.font.color.rgb = DocxRGB(37, 99, 235)
+    rg3 = p_git.add_run("Live Deployed Dashboard (GitHub Pages): ")
+    rg3.bold = True
+    rg4 = p_git.add_run(DEPLOY_URL)
+    rg4.bold = True
+    rg4.font.color.rgb = DocxRGB(21, 128, 61)
     doc.add_paragraph(f"Clone Command: git clone {GITHUB_URL}.git")
 
     _add_docx_heading(doc, "1.1 Scope (In-Scope & Out-of-Scope)", level=2)
@@ -250,7 +258,7 @@ def build_report_docx(kpis: dict) -> Path:
     r2.bold = True
     r2.font.size = Pt(13)
     r2.font.color.rgb = DocxRGB(21, 128, 61)
-    r3 = p.add_run(f"Devansh Tyagi | devansh.25b01011314@abes.ac.in | {GITHUB_URL}")
+    r3 = p.add_run(f"{STUDENT_HEADER}\nGitHub: {GITHUB_URL} | Live App: {DEPLOY_URL}")
     r3.font.size = Pt(9.5)
     r3.font.color.rgb = DocxRGB(71, 85, 105)
 
@@ -351,7 +359,7 @@ def _add_slide_header(slide, title: str, subtitle: str, page_num: int) -> None:
     # Footer
     ft = slide.shapes.add_textbox(PptInches(0.55), PptInches(7.1), PptInches(10.5), PptInches(0.3))
     fp = ft.text_frame.paragraphs[0]
-    fp.text = f"Personal Expense Tracker & Budget Dashboard (Project No. 9) | Devansh Tyagi | {GITHUB_URL}"
+    fp.text = f"Project No. 9 | Devansh Tyagi (Roll No: 2500320100441, CSE-15) | {DEPLOY_URL}"
     fp.font.size = PptPt(8.5)
     fp.font.color.rgb = SLATE
 
@@ -461,7 +469,7 @@ def build_presentation_pptx(kpis: dict) -> Path:
     p2.font.color.rgb = RGBColor(203, 213, 225)
     p2.space_before = PptPt(14)
     p3 = tf.add_paragraph()
-    p3.text = f"Prepared by: Devansh Tyagi  |  B.Tech 2nd Year (Data Analytics / CSE)\nGitHub: {GITHUB_URL}"
+    p3.text = f"Prepared by: Devansh Tyagi  |  Roll No: 2500320100441  |  B.Tech 2nd Year (CSE-15, ABES Engineering College)\nGitHub: {GITHUB_URL}\nLive App: {DEPLOY_URL}"
     p3.font.size = PptPt(13)
     p3.font.color.rgb = RGBColor(148, 163, 184)
     p3.space_before = PptPt(28)
@@ -640,8 +648,9 @@ def build_presentation_pptx(kpis: dict) -> Path:
         "1. Control Shopping Spikes (r = 0.930): Capping Shopping at INR 4,000/month prevents all 3 monthly breaches (Aug, Oct, Dec) and boosts cumulative savings by INR 14,100.",
         "2. Retain Fixed Rent Outliers: Tukey 1.5× IQR (fence INR 11,150) flags 6 Housing & Rent rows (INR 13,500) that represent genuine core housing commitments (35.47%).",
         "3. Mid-Month PL/SQL Alerting: Running check_monthly_budget on the 20th detects NEAR LIMIT (>=80%) early to prevent month-end impulse spending.",
-        f"4. Official GitHub Repository (Linked in SRS): {GITHUB_URL}",
-        "5. Key Files: notebooks/Analysis.ipynb | docs/02_SRS_Personal_Expense_Tracker.docx | oracle/ | excel/ | presentation/",
+        f"4. GitHub Repository (Linked in SRS): {GITHUB_URL}",
+        f"5. Live Deployed Web App (GitHub Pages): {DEPLOY_URL}",
+        "6. Key Deliverables: notebooks/Analysis.ipynb | docs/Personal_Expense_Tracker_Master_Report.pdf | oracle/ | excel/",
     ]
     for b in bullets:
         bp = tf11.add_paragraph()

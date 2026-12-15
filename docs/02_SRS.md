@@ -5,9 +5,11 @@
 | :--- | :--- |
 | **Project Title** | Personal Expense Tracker and Budget Dashboard (HCL Tech Project No. 9) |
 | **Domain** | Banking and Finance / Data Analytics |
-| **Prepared By** | **Devansh Tyagi** (`B.Tech 2nd Year — Data Analytics / CSE`) |
+| **Prepared By** | **Devansh Tyagi** (`Roll No: 2500320100441` \| `B.Tech 2nd Year — CSE-15` \| `ABES Engineering College`) |
 | **Email** | `devansh.25b01011314@abes.ac.in` |
 | **GitHub Repository Link** | [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker) |
+| **Live Deployed Web App** | [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/) |
+| **Master 24-Page Report PDF** | [`docs/Personal_Expense_Tracker_Master_Report.pdf`](./Personal_Expense_Tracker_Master_Report.pdf) |
 | **Document Version** | `1.0` (HCL Tech Submission Release) |
 | **Word (.docx) Version** | [`docs/02_SRS_Personal_Expense_Tracker.docx`](./02_SRS_Personal_Expense_Tracker.docx) |
 | **Jupyter Notebook (.ipynb)** | [`notebooks/Analysis.ipynb`](../notebooks/Analysis.ipynb) |
@@ -22,7 +24,7 @@ This Software Requirements Specification (SRS) defines the functional requiremen
 ### 1.2 GitHub Repository & Submission Links
 - **Official GitHub Repository:** [https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker](https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker)
 - **Git Clone Command:** `git clone https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker.git`
-- **Live Interactive Web Preview (GitHub Pages if enabled):** `https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/`
+- **Live Deployed Web Dashboard (GitHub Pages):** [https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/](https://devansh0tyagi-codes.github.io/Personal_Expense_Tracker/)
 
 ### 1.3 Scope
 - **In-Scope:** Reproducible raw dataset generation (`src/01_generate_data.py`, `SEED = 2026`), audited zero-silent-drop Pandas ETL with quarantine file (`src/02_clean_data.py`), 5-table SQLite Star Schema & 7 queries (`sql/`), Oracle DDL/Load/Views/Queries/PL-SQL budget check (`oracle/`), KPI export + Tukey IQR + Pearson `r` + 4 PNG charts (`src/04_analysis_charts.py`), executed Jupyter Notebook (`notebooks/Analysis.ipynb`), interactive Streamlit dashboard (`app/streamlit_app.py`), formula-driven Excel workbook (`excel/Personal_Expense_Tracker_Dashboard.xlsx`), Power BI Star-Schema DAX & 3-page layout guide (`powerbi/`), PowerPoint deck (`presentation/`), and automated QA suite (`tests/test_pipeline.py`).
