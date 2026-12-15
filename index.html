@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker &amp; Budget Dashboard | Devansh Tyagi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='12' y='36' width='9' height='16' rx='2' fill='%2322c55e'/%3E%3Crect x='27' y='24' width='9' height='28' rx='2' fill='%2338bdf8'/%3E%3Crect x='42' y='14' width='9' height='38' rx='2' fill='%2316a34a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="55%" stop-color="#15803d"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+            <rect x="13" y="37" width="8" height="15" rx="2" fill="#86efac" opacity="0.5"/>
+            <rect x="25" y="28" width="8" height="24" rx="2" fill="#93c5fd" opacity="0.7"/>
+            <rect x="37" y="18" width="8" height="34" rx="2" fill="#4ade80" opacity="0.9"/>
+            <path d="M18 16h28M18 23h28M27 16c5 0 8 2.8 8 7s-3 7-8 7h-6l14 16" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Personal Expense Tracker</h1>
+            <span class="brand-pill">HCL Project 9</span>
+          </div>
+          <p class="subtitle">Devansh Tyagi · Financial Analytics &amp; Monthly Budget Dashboard</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="filter-group-inline">
+          <label for="monthFilter">Period</label>
+          <select id="monthFilter" aria-label="Filter dashboard by month">
+            <option value="all">All Months (Jul–Dec 2026)</option>
+          </select>
+        </div>
+        <button type="button" id="themeToggleBtn" class="btn btn-outline btn-icon" aria-label="Toggle dark or light theme">
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+          <span id="themeToggleText">Dark</span>
+        </button>
+        <button type="button" id="importCsvBtn" class="btn btn-outline">Import CSV</button>
+        <input type="file" id="importCsvInput" accept=".csv,text/csv" class="sr-only" aria-label="Import transactions CSV file">
+        <button type="button" id="exportCsvBtn" class="btn btn-outline">Export CSV</button>
+        <button type="button" id="resetSampleBtn" class="btn btn-outline">Reset Data</button>
+        <button type="button" id="clearAllBtn" class="btn btn-danger-outline">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Budget Limit Alert Banner -->
+    <section id="budgetAlert" class="budget-alert hidden" role="alert" aria-live="polite">
+      <div class="budget-alert-content">
+        <span class="budget-alert-badge" id="budgetAlertBadge">BUDGET ALERT</span>
+        <p id="budgetAlertMessage"></p>
+      </div>
+      <div class="budget-progress-wrap">
+        <div class="budget-progress-track">
+          <div id="budgetProgressBar" class="budget-progress-bar"></div>
+        </div>
+        <span id="budgetProgressText" class="budget-progress-text"></span>
+      </div>
+    </section>
+
+    <!-- 4 Headline KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card kpi-accent-green">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Income</span>
+          <span class="kpi-tag kpi-tag-green">Inflow</span>
+        </div>
+        <div class="kpi-value" id="totalIncomeValue">₹0.00</div>
+        <p class="kpi-meta" id="totalIncomeMeta">0 income transactions</p>
+      </article>
+
+      <article class="kpi-card kpi-accent-navy">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Expenses</span>
+          <span class="kpi-tag kpi-tag-navy">Outflow</span>
+        </div>
+        <div class="kpi-value" id="totalExpensesValue">₹0.00</div>
+        <p class="kpi-meta" id="totalExpensesMeta">0 expense transactions</p>
+      </article>
+
+      <article class="kpi-card kpi-accent-teal">
+        <div class="kpi-header">
+          <span class="kpi-label">Net Savings</span>
+          <span class="kpi-tag kpi-tag-green" id="savingsRateBadge">0.0%</span>
+        </div>
+        <div class="kpi-value" id="totalSavingsValue">₹0.00</div>
+        <p class="kpi-meta" id="totalSavingsMeta">Net balance (Income - Expenses)</p>
+      </article>
+
+      <article class="kpi-card kpi-card-budget kpi-accent-amber">
+        <div class="kpi-header">
+          <span class="kpi-label">Monthly Budget</span>
+          <span class="kpi-tag kpi-tag-neutral" id="budgetStatusTag">Active</span>
+        </div>
+        <div class="kpi-value" id="monthlyBudgetValue">₹0.00</div>
+        <form id="budgetForm" class="budget-inline-form">
+          <label for="budgetInput" class="sr-only">Set monthly budget limit</label>
+          <input type="number" id="budgetInput" min="1" step="any" placeholder="Enter limit" required>
+          <button type="submit" class="btn btn-primary btn-sm">Update</button>
+        </form>
+        <p class="kpi-meta" id="monthlyBudgetMeta">Checked against active month</p>
+      </article>
+    </section>
+
+    <!-- Live Smart Insights Strip -->
+    <section id="insightsStrip" class="insights-strip" aria-label="Live Financial Insights">
+      <div class="insight-item">
+        <span class="insight-label">Top Expense Driver</span>
+        <strong class="insight-value" id="insightTopCategory">—</strong>
+      </div>
+      <div class="insight-item">
+        <span class="insight-label">Budget Compliance</span>
+        <strong class="insight-value" id="insightCompliance">—</strong>
+      </div>
+      <div class="insight-item">
+        <span class="insight-label">Savings &amp; Channel Highlight</span>
+        <strong class="insight-value" id="insightHighlight">—</strong>
+      </div>
+    </section>
+
+    <!-- Dashboard Grid: Add Form + 2 Interactive Canvas Charts -->
+    <section class="dashboard-grid">
+      <article class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2>Add Transaction</h2>
+            <p class="card-subtitle">Persist income or expense records to browser storage</p>
+          </div>
+        </div>
+        <form id="transactionForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="txType">Type</label>
+              <select id="txType" required>
+                <option value="Expense">Expense</option>
+                <option value="Income">Income</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="txAmount">Amount (₹)</label>
+              <input type="number" id="txAmount" min="0.01" step="0.01" placeholder="e.g. 1250" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="txCategory">Category</label>
+              <select id="txCategory" required></select>
+            </div>
+            <div class="form-field">
+              <label for="txChannel">Payment Channel</label>
+              <select id="txChannel" required>
+                <option value="UPI Wallet">UPI Wallet</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="txDate">Date</label>
+              <input type="date" id="txDate" required>
+            </div>
+            <div class="form-field">
+              <label for="txDescription">Description</label>
+              <input type="text" id="txDescription" maxlength="100" placeholder="e.g. Grocery shopping" required>
+            </div>
+          </div>
+
+          <p id="formError" class="form-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block" id="addTransactionBtn">Add Transaction</button>
+        </form>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-header">
+          <div>
+            <h2 id="monthlyChartTitle">Monthly Spending vs. Budget</h2>
+            <p class="card-subtitle" id="monthlyChartSubtitle">Click any bar to filter by month</p>
+          </div>
+          <div class="chart-controls">
+            <div class="segmented-toggle" role="group" aria-label="Monthly chart mode">
+              <button type="button" id="modeBudgetBtn" class="seg-btn active" data-mode="budget">vs. Budget</button>
+              <button type="button" id="modeCashflowBtn" class="seg-btn" data-mode="cashflow">Income vs. Expense</button>
+            </div>
+            <div class="chart-legend-inline" id="monthlyLegendBudget">
+              <span class="legend-dot legend-green"></span><span>Within</span>
+              <span class="legend-dot legend-red"></span><span>Over</span>
+              <span class="legend-dash" aria-hidden="true"></span><span>₹38k Cap</span>
+            </div>
+            <div class="chart-legend-inline hidden" id="monthlyLegendCashflow">
+              <span class="legend-dot legend-green"></span><span>Income</span>
+              <span class="legend-dot legend-navy"></span><span>Expenses</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="monthlyChart" aria-label="Monthly spending bar chart"></canvas>
+          <div id="monthlyChartTooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-header">
+          <div>
+            <h2>Category-Wise Expenses</h2>
+            <p class="card-subtitle" id="pieChartSubtitle">Click a slice or category to filter</p>
+          </div>
+          <button type="button" id="clearChartFilterBtn" class="btn-chip hidden">Clear Filter</button>
+        </div>
+        <div class="pie-layout">
+          <div class="pie-canvas-wrap">
+            <canvas id="categoryPieChart" aria-label="Category-wise expense donut chart"></canvas>
+            <div id="pieChartTooltip" class="chart-tooltip hidden"></div>
+          </div>
+          <ul id="categoryLegend" class="category-legend"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Transaction History Table -->
+    <section class="card history-card">
+      <div class="card-header history-header">
+        <div>
+          <h2>Transaction History</h2>
+          <p class="card-subtitle" id="historyCountText">Showing 0 transactions</p>
+        </div>
+        <div class="history-filters">
+          <input type="search" id="searchInput" placeholder="Search description..." aria-label="Search transactions">
+          <select id="typeFilter" aria-label="Filter by transaction type">
+            <option value="all">All Types</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+          </select>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="channelFilter" aria-label="Filter by payment channel">
+            <option value="all">All Channels</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn active" data-sort="date">Date <span class="sort-indicator">▼</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="description">Description <span class="sort-indicator">↕</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="category">Category <span class="sort-indicator">↕</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="channel">Channel <span class="sort-indicator">↕</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="type">Type <span class="sort-indicator">↕</span></button></th>
+              <th class="text-right"><button type="button" class="sort-btn sort-btn-right" data-sort="amount">Amount <span class="sort-indicator">↕</span></button></th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        No transactions match your current filter. Add a transaction above or reset sample data.
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Transaction Modal -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editModalTitle">Edit Transaction</h2>
+        <button type="button" id="closeEditModalBtn" class="btn-modal-close" aria-label="Close edit modal">&times;</button>
+      </div>
+      <form id="editTransactionForm" novalidate>
+        <input type="hidden" id="editTxId">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="editTxType">Type</label>
+            <select id="editTxType" required>
+              <option value="Expense">Expense</option>
+              <option value="Income">Income</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="editTxAmount">Amount (₹)</label>
+            <input type="number" id="editTxAmount" min="0.01" step="0.01" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="editTxCategory">Category</label>
+            <select id="editTxCategory" required></select>
+          </div>
+          <div class="form-field">
+            <label for="editTxChannel">Channel</label>
+            <select id="editTxChannel" required>
+              <option value="UPI Wallet">UPI Wallet</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="editTxDate">Date</label>
+            <input type="date" id="editTxDate" required>
+          </div>
+          <div class="form-field">
+            <label for="editTxDescription">Description</label>
+            <input type="text" id="editTxDescription" maxlength="100" required>
+          </div>
+        </div>
+        <p id="editFormError" class="form-error hidden" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="statusToast" class="status-toast hidden" role="status" aria-live="polite">
+    <span id="statusToastMessage"></span>
+    <button type="button" id="statusToastAction" class="btn-toast-action hidden">Undo</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Personal Expense Tracker &amp; Budget Dashboard · HCL Tech Project 9 · Devansh Tyagi</span>
+      <span>
+        Synchronized with Python / SQLite / Oracle SQL ·
+        <a href="https://github.com/Devansh0Tyagi-Codes/Personal_Expense_Tracker" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
